@@ -1,0 +1,361 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.header{
+    text-align: center;
+    font-size: 8em;
+    font-family: 'Courier New', Courier, monospace;
+    color: #f39c12;
+    padding: 20px;
+    border: none;
+    box-shadow:2px 10px 20px black;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px #000000;
+    letter-spacing: 10px;
+    background: url('imagenes/supermercado.png');
+    background-repeat: no-repeat;
+    background-size: 100%, 100%;
+}
+
+body{
+    background-color: rgba(212, 159, 13, 0.884);
+}
+
+.nav{
+    margin-top: 100px;
+    width: 100%;
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.items{
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 20px;
+    flex-wrap: nowrap;
+}
+
+.items a{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav img{
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.items h2{
+    text-align: center;
+    color: #333;
+}
+
+a img:hover{
+    transform: translateY(-20px);
+    box-shadow: 0 0 100px rgba(145, 224, 16, 0.8), inset 0 0 30px rgba(224, 60, 19, 0.5);
+    animation: subida 2s infinite;
+}
+
+@keyframes subida {
+    0%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-20px);
+    }
+    100%{
+        transform: translateY(0);
+    }
+}
+
+/* ============================
+        MODAL LOGIN
+============================ */
+
+.contenedorInvisible{
+    background-color: rgb(0, 0, 0);
+    opacity: 0;
+    position: fixed;
+    border-radius: 20px;
+    box-shadow: 0px 0px 5px #000000 ;
+    height: 500px;
+    width: 500px;
+    top: 5%;
+    right: 30%;
+    z-index: 999;
+    transform: translateY(2000px);
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, transform 0.8s ease;
+}
+
+.contenedorInvisible.mostrar{
+    opacity: 1;
+    transform: translateY(20px);
+}
+
+.formulario{
+    display: flex;
+    position: absolute;
+    width: auto;
+    height: 300px;
+    font-family: 'Times New Roman', Times, serif;
+    transform: translate(233px, 80px);
+    margin: 20px;
+    font-size: 20px;
+    align-items: center;
+}
+
+.formulario label{
+    position: absolute;
+    left: 15px;
+    color: white;
+}
+
+.formulario input{
+    margin: 10px;
+    width: 450px;
+    border-radius: 15px;
+    border: none;
+    height: 30px;
+}
+
+.formulario input:focus{
+    border: 5px solid transparent;
+    border-radius: 15px;
+    background: linear-gradient(90deg, red, blue) border-box;
+}
+
+.formulario .ingresar{
+    position: absolute;
+    display: flex;
+    border-radius: 15px;
+    border: none;
+    height: 40px;
+    width: 120px;
+    font-size: 20px;
+    justify-content: center;
+    transform: translate(-65px, 90px);
+}
+
+.formulario .ingresar:focus{
+    background:linear-gradient(90deg, blue, yellow) border-box;
+}
+
+.ingreso{
+    position: absolute;
+    transform: translate(-235px, -60px);
+}
+
+.inicioSesion{
+    position: absolute;
+    color: white;
+    text-decoration: none;
+    transform: translate(120px, -70px);
+}
+
+.links{
+    position: absolute;
+    transform: translateX(14px);
+    display: flex;
+    flex-direction: row;
+    gap: 280px;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 12px;
+    color: rgb(52, 51, 129);
+}
+
+.cerrar{
+    position: absolute;
+    transform: translate(-220px,200px);
+    background-color: #000;
+    color: white;
+    border: none;
+    font-size: 15px;
+}
+
+/* ============================
+      PRODUCTOS
+============================ */
+
+.contenidoProductos{
+    position: absolute;
+    background-color: rgb(151, 81, 16);
+    margin: 30px;
+    width: 95%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.productos{
+    position: relative;
+    margin: 50px;
+    height: 500px;
+    border-radius: 50px;
+    background-color: rgba(212, 159, 13, 0.884);
+}
+
+.productos img{
+    border-radius: 50px;
+    padding: 20px;
+    width: 320px;
+    height: 350px;
+}
+
+.info{
+    margin-right: 40px;  
+    margin-left: 5px;
+    display: flex;
+    justify-content: space-between;
+    gap:10px;
+}
+
+.productos h3{
+    padding-left: 20px;
+}
+
+.carrito{
+    width: 300px;
+    position: absolute;
+    bottom: -2px;
+    margin: 10px;
+    height: 40px;
+    border: none;
+    font-size: 15px;
+    border-radius: 45px;
+    background: linear-gradient(yellow, green);
+    cursor: pointer;
+}
+
+.item-carrito{
+    display: flex;
+    background-color: white;
+    justify-content: space-between; 
+    align-items: center;
+    border-bottom: 2px solid black;
+    padding: 10px 0;
+}
+
+.item-carrito p{
+    margin: 10px;
+    font-size: 18px;
+}
+
+.item-carrito button{
+    height: 50px;
+    cursor: pointer;
+    border: none;
+    background-color: black;
+    border-radius: 40px;
+    color: white;
+    margin-left: 20px;
+}
+
+.total{
+    position: absolute;
+    font-size: 20px;
+    bottom: 20px;
+    right: 5px;
+    background-color: #f39c12;
+    z-index: 888;
+}
+
+/* ============================
+        MODAL REGISTRO
+============================ */
+
+.contenedorInvisibleRegistro{
+    background-color: rgb(0, 0, 0);
+    opacity: 0;
+    position: fixed;
+    border-radius: 20px;
+    box-shadow: 0px 0px 5px #000000 ;
+    height: 600px;
+    padding: 40px;
+    width: 670px;
+    top: 5%;
+    right: 10px;
+    z-index: 999;
+    transform: translateY(2000px);
+    transition: opacity 0.5s ease, transform 0.8s ease;
+}
+
+/* Cuando se abre */
+.contenedorInvisibleRegistro.mostrarRegister{
+    opacity: 1;
+    transform: translateY(-80px);
+    transform: translateX(-80px);
+}
+
+.formularioRegistro{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    color: white;
+    width: 100%;
+    top: 40px;
+}
+
+.formularioRegistro label{
+    font-size: 18px;
+}
+
+.formularioRegistro input,
+.formularioRegistro select{
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    width: 90%;
+}
+
+.registrarBoton{
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    width: 500px;
+    left: 500px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ffcc00, #ff8800);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.tituloRegistro{
+    display: flex;
+    position: absolute;
+    left: 200px;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+
+.cerrarRegister{
+    position: absolute;
+    transform: translate(-220px,400px);
+    background-color: #000;
+    color: white;
+    border: none;
+    font-size: 15px;
+}
+
+.ingresar{
+    position: absolute;
+    transform: translateX(800px);
+}
