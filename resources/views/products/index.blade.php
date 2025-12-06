@@ -7,8 +7,29 @@
     <link rel="Stylesheet" href="{{asset('css/index.css')}}">
 </head>
 <body>
-    @extends('layouts.app')
+<div class="botonesAdministrador">
+
+    <form action="{{ route('logout') }}" method="POST">
+    @csrf
+    <button type="submit" class="btnLogout">
+        Cerrar Sesión
+    </button>
+</form>
     @section('content')
+    @auth
+    @if(Auth::user()->role === 'admin')
+        <a href="{{ route('products.create') }}">
+            <button class="crearProd">Crear Producto</button>
+        </a>
+
+        <div class="crear-categoria">
+                <a href="{{ route('categories.create') }}">
+                <button>Crear Categoría</button>
+                </a>
+        </div>
+    @endif
+@endauth
+</div>
     <div class="contenedorInvisible">
         <div class="formulario">
         
@@ -82,38 +103,17 @@
 
     <div class="nav">
         <div class="items">
-            <a href="/products/comidas">
-                <img src="{{asset('img/imagenes/verduras.png')}}" alt="Catalogo de frutas y verduras">
-                <h2>Comida</h2>
-            </a>
-            @auth
-    @if(Auth::user()->role === 'admin')
-        <a href="{{ route('products.create') }}">
-            <button class="crearProd">Crear Producto</button>
-        </a>
-
-
-
-@foreach($products as $product)
-    <div class="producto">
-        <h3>{{ $product->name }}</h3>
-        <p>{{ $product->price }}</p>
-
-        @auth
-            @if(Auth::user()->role === 'admin')
-                <a href="{{ route('products.edit', $product->id) }}" class="btn btn-warning">Editar</a>
-            @endif
-        @endauth
-    </div>
-@endforeach
-@endif
-@endauth
-
             
-            <a href="/products/bebidas">
-                <img src="{{asset('img/imagenes/bebidas.png')}}" alt="Catalogo de bebidas">
-                <h2>Bebidas</h2>
-            </a>
+        @foreach($categories as $category)
+    @if($category->id == 1) <!-- Ejemplo: categoría "aseo" -->
+        <a href="{{ route('products.aseo') }}">
+    @else
+        <a href="{{ route('products.byCategory', $category->id) }}">
+    @endif
+            <img src="{{ asset('storage/'.$category->image) }}" alt="{{ $category->name }}">
+            <h2>{{ $category->name }}</h2>
+        </a>
+@endforeach
         </div>
     </div>
 
@@ -234,7 +234,23 @@
                 <h3>${{ $product->product_price }}</h3>
             </div>
             <button class="carrito">ADD CART</button>
+        @auth    
+            @if(Auth::user()->role === 'admin')
 
+           <a href="{{ route('products.edit', $product->id) }}">
+            <button >Editar</button>
+            </a> 
+
+            <form action="{{ route('products.destroy', $product->id) }}" method="POST" style="display:inline;">
+    @csrf
+    @method('DELETE')
+
+    <button type="submit" onclick="return confirm('¿Seguro de eliminar?')" class="btn btn-danger">
+        Eliminar
+    </button>
+</form>
+@endif
+@endauth
         </div>
     @endforeach
 
@@ -258,7 +274,6 @@
     
 
     <script src="{{asset('js/index.js')}}"></script>
-    @endsection
 
 </body>
 </html>

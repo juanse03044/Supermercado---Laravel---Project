@@ -2,6 +2,9 @@ const contenedorInvisible = document.querySelector('.contenedorInvisible');
 const botonCerrar = document.querySelectorAll('.cerrar')
 const contenedorInvisibleRegister = document.querySelector('.contenedorInvisibleRegistro');
 const botonRegistrar = document.querySelector('.botonRegistrar');
+const botonCarrito = document.querySelectorAll('.carrito'); 
+const totalUI = document.querySelector('.total');
+
 
 window.addEventListener('load', ()=>{
 
@@ -111,7 +114,7 @@ carrito.appendChild(itemDiv);
 }
 
 
-carrito.addEventListener('click', function(e) {
+botonarrito.addEventListener('click', function(e) {
     if (e.target.classList.contains('eliminarProducto')) {
         const nombre = e.target.getAttribute('data-nombre');
 

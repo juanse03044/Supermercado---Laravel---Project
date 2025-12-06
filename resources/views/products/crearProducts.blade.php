@@ -7,8 +7,7 @@
     <link rel="Stylesheet" href="{{asset('css/crearProducts.css')}}">
 </head>
 <body>
-@extends('layouts.app')
-@section('content')
+
 <div class="container">
     <form action="{{ route('products.store') }}" method="post" enctype="multipart/form-data">
     @csrf
@@ -21,16 +20,21 @@
     <input type="file" name="product_image" required><br><br>
     <br>
     <label>Categoria:</label><br>
-    <select name="category" required><br><br>
-        <option value="bebidas">Bebidas</option>
-        <option value="comidas">Comidas</option>
-        <option value="aseo">Aseo</option>
-    </select>
+    @php $cats = $categories ?? collect(); @endphp
+
+<select name="category_id" required>
+    @foreach($cats as $cat)
+        <option value="{{ $cat->id }}" 
+            {{ (isset($product) && $product->category_id == $cat->id) ? 'selected' : '' }}>
+            {{ $cat->name }}
+        </option>
+    @endforeach
+</select>
+
     <br><br>
     <input type="submit" class="botonCrear"value="Crear Producto">
 </form>
 </div>
-@endsection
 
 </body>
 </html>

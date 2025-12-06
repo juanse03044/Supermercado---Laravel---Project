@@ -19,5 +19,18 @@ class LoginController extends Controller
         return back()->withErrors([
             'email' => 'Credenciales incorrectas.',
         ]);
+
+
     }
+
+        public function logout() {
+    Auth::logout();
+    return redirect('/login')->with('success', 'Sesión cerrada correctamente.');
+}
+
+public function index()
+{
+    return view('login'); // la vista con tu formulario de login
+}
+
 }

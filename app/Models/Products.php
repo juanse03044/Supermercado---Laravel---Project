@@ -12,6 +12,18 @@ class Products extends Model
         'product_name',
         'product_price',
         'product_image',
-        'category',
+        'category_id'
     ];
+
+    public function products()
+{
+    return $this->hasMany(Products::class, 'category_id');
+}
+
+public function category()
+{
+    return $this->belongsTo(Category::class, 'category_id');
+}
+
+
 }

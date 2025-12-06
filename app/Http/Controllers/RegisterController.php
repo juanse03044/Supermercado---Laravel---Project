@@ -48,5 +48,7 @@ class RegisterController extends Controller
             ->with('success', '¡Bienvenido! Has iniciado sesión.');
     }
 
+
+
     
 }

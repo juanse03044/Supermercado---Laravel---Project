@@ -359,3 +359,30 @@ a img:hover{
     position: absolute;
     transform: translateX(800px);
 }
+
+.AccesoAdministrador{
+   
+    
+}
+
+.botonesAdministrador{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: linear-gradient(#ffbb33);
+
+}
+
+.botonesAdministrador button{
+    background: linear-gradient(#ffbb33, #cf6c10);
+    border: none;
+    border-radius: 20px;
+    height: 50px;
+
+}
+
+.ingreso button {
+    position: absolute;
+    transform: translate(10px, 160px);
+}
+
